@@ -4,6 +4,8 @@ import mongoose from "mongoose";
 import authRouter from "./routes/auth.route.js";
 import productRouter from "./routes/product.router.js"
 import cartRouter from "./routes/cart.route.js"
+import paymentRouter from "./routes/payment.js"
+import analyticRouter from "./routes/analytic.js"
 import cookieParser from "cookie-parser";
 
 dotenv.config();
@@ -25,6 +27,8 @@ app.use(cookieParser());
 app.use("/api/auth", authRouter);
 app.use("/api/products",productRouter);
 app.use("/api/cart",cartRouter);
+app.use("api/payment",paymentRouter);
+app.use("/api/analytics",analyticRouter)
 
 // port listing
 const PORT = process.env.PORT || 5000;

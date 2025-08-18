@@ -41,11 +41,12 @@ router.post("/signup", async (req, res) => {
       expiresIn: "365d",
     });
     // json
-    res.cookie("token", token, {
-      httpOnly: true,
-      sameSite: "none",
-      maxAge: 365 * 24 * 60 * 60 * 1000, // 365 days
-    });
+   res.cookie("token", token, {
+  httpOnly: true,
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  secure: process.env.NODE_ENV === "production", 
+  maxAge: 365 * 24 * 60 * 60 * 1000,
+});
 
     res.status(201).json({
       success: true,
@@ -104,11 +105,12 @@ router.post("/login", async (req, res) => {
     });
 
     // 5. Set cookie
-    res.cookie("token", token, {
-      httpOnly: true,
-      sameSite: "none",
-      maxAge: 365 * 24 * 60 * 60 * 1000, // 365 days
-    });
+   res.cookie("token", token, {
+  httpOnly: true,
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  secure: process.env.NODE_ENV === "production", 
+  maxAge: 365 * 24 * 60 * 60 * 1000,
+});
 
     // 6. Send response
     res.status(200).json({
